@@ -1,0 +1,208 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #06080f;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 560px;
+    background: #0f172a;
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.15);
+    border-left: 2px solid #1e293b;
+    border-right: 2px solid #1e293b;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hud {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 8px 12px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.hud-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.hud-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #38bdf8;
+}
+
+.sub-val {
+    font-size: 11px;
+    color: #facc15;
+    font-weight: 700;
+}
+
+.bar-wrap {
+    width: 110px;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+#nitro-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #00f0ff);
+    transition: width 0.1s linear;
+}
+
+#hp-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #22c55e);
+    transition: width 0.2s ease;
+}
+
+#touch-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 15;
+}
+
+.touch-btn {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    color: #00f0ff;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 14px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.touch-btn.nitro {
+    font-size: 14px;
+    border-color: #f97316;
+    color: #fb923c;
+}
+
+.touch-btn:active {
+    background: rgba(0, 240, 255, 0.25);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 8, 15, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 25;
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00f0ff, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.danger-title {
+    background: linear-gradient(90deg, #ff2a55, #f97316);
+    -webkit-background-clip: text;
+}
+
+.subtitle {
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+}
+
+.key {
+    background: #1e293b;
+    color: #00f0ff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.main-btn {
+    background: linear-gradient(90deg, #00f0ff, #3b82f6);
+    color: #06080f;
+    border: none;
+    padding: 14px 36px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    transition: transform 0.15s;
+}
+
+.main-btn:hover {
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none !important;
+}

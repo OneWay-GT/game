@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Нічний Дрифт — Аркадні Гонки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+        <div class="hud-box">
+            <div class="hud-label">Рахунок</div>
+            <div class="hud-value" id="score-val">0</div>
+            <div class="sub-val" id="combo-val">Комбо x1</div>
+        </div>
+
+        <div class="hud-box" style="text-align: center;">
+            <div class="hud-label">Швидкість</div>
+            <div class="hud-value" id="speed-val">120 км/год</div>
+        </div>
+
+        <div class="hud-box">
+            <div class="hud-label">Нітро / Броня</div>
+            <div class="bar-wrap"><div id="nitro-bar"></div></div>
+            <div class="bar-wrap" style="margin-top: 5px;"><div id="hp-bar"></div></div>
+        </div>
+    </div>
+
+    <div id="touch-controls">
+        <button id="btn-left" class="touch-btn">◀</button>
+        <button id="btn-nitro" class="touch-btn nitro">🔥 NITRO</button>
+        <button id="btn-right" class="touch-btn">▶</button>
+    </div>
+
+    <div id="start-screen" class="overlay">
+        <h1>Нічний Дрифт</h1>
+        <p class="subtitle">Мчи нічним шосе, обганяй трафік впритул для комбо-бонусів, ухиляйся від поліції та вмикай Нітро!</p>
+        <div class="controls-grid">
+            <div><span class="key">A / D</span> або <span class="key">◀ / ▶</span> — Кермо</div>
+            <div><span class="key">W / S</span> або <span class="key">▲ / ▼</span> — Газ / Гальмо</div>
+            <div><span class="key">Пробіл</span> / <span class="key">Shift</span> — Нітро-прискорення</div>
+            <div><span class="key">Обгін впритул</span> — Додаткові очки</div>
+        </div>
+        <button id="start-btn" class="main-btn">На Старт</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 class="danger-title">Аварія!</h1>
+        <p class="subtitle">
+            Твій рахунок: <strong id="final-score" style="color: #00f0ff; font-size: 22px;">0</strong><br>
+            Пройдена дистанція: <strong id="final-dist" style="color: #facc15;">0 км</strong>
+        </p>
+        <button id="restart-btn" class="main-btn">Заїзд Знову</button>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
